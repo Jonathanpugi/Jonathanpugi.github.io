@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choose Place</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background: linear-gradient(-45deg,#ff758c,#ff7eb3,#fad0c4,#ffdde1);
+            background-size:400% 400%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        .card{
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+            padding:45px;
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 20px 50px rgba(0,0,0,0.25);
+            animation: fadeIn 1s ease;
+            width:450px;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(40px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        h2{
+            color:white;
+            margin-bottom:20px;
+        }
+
+        .place-images{
+            display:flex;
+            justify-content:center;
+            gap:20px; /* spacing between images */
+            margin:25px 0 20px 0;
+        }
+
+        .place-images img{
+            width:115px;
+            height:115px;
+            border-radius:18px;
+            object-fit:cover;
+            cursor:pointer;
+            transition:all 0.35s ease;
+            padding:6px;
+            background:rgba(255,255,255,0.25);
+            backdrop-filter:blur(8px);
+            box-shadow:0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .place-images img:hover{
+            transform:translateY(-8px) scale(1.08);
+            box-shadow:0 15px 35px rgba(0,0,0,0.4),
+                       0 0 20px rgba(255,255,255,0.7);
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:space-between;
+            margin-top:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:30px;
+            font-size:16px;
+            cursor:pointer;
+            transition:all 0.3s ease;
+            background:white;
+            color:#ff4b7d;
+            font-weight:bold;
+        }
+
+        button:hover{
+            transform:scale(1.15);
+            box-shadow:0 0 15px rgba(255,255,255,0.8);
+        }
+
+        button:active{
+            transform:scale(0.95);
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:18px;
+            color:white;
+            opacity:0;
+            transform:translateY(20px);
+            transition:all 0.5s ease;
+        }
+
+        .show{
+            opacity:1 !important;
+            transform:translateY(0) !important;
+        }
+
+        /* Confetti */
+        .confetti{
+            position:absolute;
+            width:8px;
+            height:8px;
+            background:white;
+            animation: fall 2s linear forwards;
+        }
+
+        @keyframes fall{
+            0%{transform:translateY(0) rotate(0deg);}
+            100%{transform:translateY(100vh) rotate(360deg);}
+        }
+
+        .fadeOut{
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut{
+            to{opacity:0; transform:scale(0.9);}
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h2>Saan tayo sa April? 💕</h2>
+
+    <!-- Tatlong images naka-align sa ilalim ng buttons -->
+    <div class="place-images">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI5T88czYLeBfYtmrySIy5TULMMGzr8UIREP0YXbYsow&s=10" alt="Beach" onclick="choosePlace('Beach')">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeEv8j-Bif0YrGvA2kR4jw-iWbUy31wd3-hA&s" alt="Mall" onclick="choosePlace('Mall')">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3uSvxo20ySAInr3VBQzrv8D2tyWlUNJcScuRKhHt6Aw&s=10" alt="Park" onclick="choosePlace('Park')">
+    </div>
+
+    <div class="buttons">
+        <button onclick="choosePlace('Beach')">Beach</button>
+        <button onclick="choosePlace('Mall')">Mall</button>
+        <button onclick="choosePlace('Park')">Park</button>
+    </div>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+function choosePlace(place){
+
+    const resultEl = document.getElementById("result");
+    const card = document.getElementById("card");
+
+    resultEl.innerHTML = `Yayyy! So sa <b>${place}</b> tayo sa April 💖`;
+    resultEl.classList.add("show");
+
+    // Confetti burst
+    for(let i=0;i<40;i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random()*window.innerWidth + "px";
+        confetti.style.backgroundColor = 
+            `hsl(${Math.random()*360},100%,70%)`;
+        confetti.style.animationDuration = (Math.random()*1+1)+"s";
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },2000);
+    }
+
+    // Fade out then redirect
+    setTimeout(()=>{
+        card.classList.add("fadeOut");
+    },2000);
+
+    setTimeout(()=>{
+        window.open("third.html","_self");
+    },3000);
+}
+
+</script>
+
+</body>
+</html>

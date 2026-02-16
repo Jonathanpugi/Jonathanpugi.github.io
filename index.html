@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date Invite</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        .card{
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 15px 35px rgba(0,0,0,0.2);
+            animation: fadeIn 1.5s ease;
+        }
+
+        .cat-gif{
+            width:200px;
+            margin-bottom:20px;
+            border-radius:15px;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(30px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        h2{
+            margin-bottom:30px;
+            color:#fff;
+            font-size:24px;
+        }
+
+        .buttons{
+            position:relative;
+            height:80px;
+        }
+
+        button{
+            padding:12px 25px;
+            font-size:18px;
+            border:none;
+            border-radius:30px;
+            cursor:pointer;
+            transition: all 0.3s ease;
+            position:absolute;
+        }
+
+        #yesBtn{
+            left:20%;
+            background:#ff4b5c;
+            color:white;
+        }
+
+        #yesBtn:hover{
+            transform:scale(1.1);
+            box-shadow:0 0 20px rgba(255,75,92,0.6);
+        }
+
+        #noBtn{
+            right:20%;
+            background:white;
+            color:#ff4b5c;
+        }
+
+        .heart{
+            position:absolute;
+            bottom:-20px;
+            font-size:20px;
+            animation: floatUp 6s linear infinite;
+            opacity:0.8;
+        }
+
+        @keyframes floatUp{
+            0%{transform:translateY(0) scale(1);}
+            100%{transform:translateY(-100vh) scale(1.5);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- GIF NILAGAY KO DITO -->
+    <img class="cat-gif"
+    src="https://media.tenor.com/_WZy7E7hoTcAAAAM/cat-smile.gif"
+    alt="cute cat">
+
+    <h2>
+        Hellow my beautiful gorgeous girlfriend,<br>
+        can I take you to a date? 💖
+    </h2>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="goNext()">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+</div>
+
+<script>
+function goNext(){
+    window.open("next.html","_self");
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>

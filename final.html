@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Georgia', serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+    position:relative;
+}
+
+/* ⭐ STARS */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* 🌫️ CLOUD EFFECT */
+body::after{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05), transparent 60%);
+    animation: moveCloud 25s linear infinite;
+}
+
+@keyframes moveCloud{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+}
+
+.letter{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(25px);
+    padding:50px;
+    border-radius:25px;
+    width:600px;
+    max-width:90%;
+    color:white;
+    box-shadow:0 0 40px rgba(255,255,255,0.2);
+    animation: fadeIn 2s ease;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    margin-bottom:25px;
+    text-shadow:0 0 15px #fff;
+}
+
+#text{
+    line-height:1.8;
+    font-size:17px;
+    white-space:pre-line;
+    border-right:2px solid white;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{border-color:white;}
+    50%{border-color:transparent;}
+    100%{border-color:white;}
+}
+
+/* 💖 FLOATING HEARTS */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp 8s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="letter">
+
+<img src="https://media.tenor.com/JJ4MNRdg6RcAAAAM/simon-betty-blushing-simon-betty-fireflies.gif"
+style="width:180px;height:180px;border-radius:20px;margin-bottom:15px;">
+
+<h1>To My Love 💌</h1>
+<div id="text"></div>
+
+</div>
+
+<script>
+
+/* ⭐ CREATE STARS */
+for(let s=0;s<120;s++){
+    const star=document.createElement("div");
+    star.classList.add("star");
+    star.style.top=Math.random()*window.innerHeight+"px";
+    star.style.left=Math.random()*window.innerWidth+"px";
+    star.style.animationDuration=(Math.random()*2+1)+"s";
+    document.body.appendChild(star);
+}
+
+const message = `My Love,
+
+From the very moment you walked into my life,
+you became the most beautiful chapter of my story.
+
+In a world filled with chaos and uncertainty,
+you are my serenity,
+my safe haven,
+my constant light.
+
+And if destiny ever asks me again
+who I wish to hold in every lifetime—
+
+I will always choose you.
+
+Forever yours,
+With all my heart. ❤️`;
+
+let i = 0;
+const speed = 40;
+const textElement = document.getElementById("text");
+
+function typeWriter(){
+    if(i < message.length){
+        textElement.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    } else {
+
+        setTimeout(function(){
+
+            const video = document.createElement("video");
+            video.src = "IceKing.mp4";
+            video.controls = true;
+            video.autoplay = true;
+            video.style.width = "100%";
+            video.style.marginTop = "20px";
+            video.style.borderRadius = "20px";
+            video.style.boxShadow = "0 0 30px white";
+
+            document.querySelector(".letter").appendChild(video);
+
+        }, 3000);
+    }
+}
+
+typeWriter();
+
+/* 💖 HEARTS */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.animationDuration=(Math.random()*3+5)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},8000);
+}
+setInterval(createHeart,1500);
+
+</script>
+
+</body>
+</html>
